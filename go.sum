@@ -1,0 +1,16 @@
+github.com/ebitengine/purego v0.11.3 h1:OB+JLpdm7ioymhyA+6s5kbb/uOuYycAgL8NNTFc5MLg=
+github.com/ebitengine/purego v0.11.3/go.mod h1:DCHPP08djqhNSoTfImcnHYQRZmd0qhakvrozqaEYhGQ=
+github.com/go-freedesktop/logind v0.1.0 h1:CZdTI8Ad2e+yOEcEZwhduShdeRztdHQ8HTC29oND4b8=
+github.com/go-freedesktop/logind v0.1.0/go.mod h1:IfH39C4GqyOn/vfpEMwtjXerHn20xl36aqXrJXND2Mc=
+github.com/go-macos/objc v0.13.0 h1:c7dvIpoHa94F8LSol0fXuf58nv++vwen9Z89jEfxAWw=
+github.com/go-macos/objc v0.13.0/go.mod h1:ao+SmTFBrkZdP+488hFTrSFvCtJ36McKKhNNOlcFXrQ=
+github.com/go-macos/sessionwatch v0.1.0 h1:UrvdVYySgeJ8lW29cKPSiUE3znOf17M7yidMcFCvFBk=
+github.com/go-macos/sessionwatch v0.1.0/go.mod h1:ahjQvaazYSGX7yOFJ2kDDAiwULqZg4HCJFCE8gEI+Wk=
+github.com/go-mswin/sessionwatch v0.1.0 h1:hjK1k1vf2xDEGGJv9ZOLExqtkUgJ8tcYIKrQ73jv9jg=
+github.com/go-mswin/sessionwatch v0.1.0/go.mod h1:EKGmxh9Un4jrGTaOfycC13sDRcEiOB2CXrbt6CAr3/I=
+github.com/go-mswin/win32 v0.7.0 h1:f4zB7/7NhRQ9XTsH20pe0ogcFTgpOvq358WHHn2Mi3Y=
+github.com/go-mswin/win32 v0.7.0/go.mod h1:FyPkYOKEmcfiUr+lQLLGcwyN8e7ZpmmdE5T6VD0mWx0=
+github.com/godbus/dbus/v5 v5.2.4 h1:F2gUCy++NMIxGmo9J+z5le/+ZC8W1OgeR51P4i9ZB/U=
+github.com/godbus/dbus/v5 v5.2.4/go.mod h1:3AAv2+hPq5rdnr5txxxRwiGjPXamgoIHgz9FPBfOp3c=
+golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
