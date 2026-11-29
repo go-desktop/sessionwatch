@@ -27,10 +27,7 @@ func TestWatchDarwinMapsEveryEvent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var got []Event
-	for ev := range ch {
-		got = append(got, ev)
-	}
+	got := collect(t, ch)
 	want := []Event{Lock, Sleep, Lock}
 	if len(got) != len(want) {
 		t.Fatalf("got %v, want %v", got, want)
@@ -66,6 +63,5 @@ func TestWatchDarwinReal(t *testing.T) {
 		return
 	}
 	cancel()
-	for range ch {
-	}
+	collect(t, ch)
 }

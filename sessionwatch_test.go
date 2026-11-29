@@ -61,10 +61,7 @@ func TestForwardMapsDropsAndCloses(t *testing.T) {
 		in <- 3
 		close(in)
 	}()
-	var got []Event
-	for ev := range out {
-		got = append(got, ev)
-	}
+	got := collect(t, out)
 	if len(got) != 2 || got[0] != Lock || got[1] != Sleep {
 		t.Errorf("got %v, want [lock sleep]", got)
 	}
@@ -86,8 +83,7 @@ func TestForwardEndsWithContextWhileSending(t *testing.T) {
 	out := forward(ctx, in, toEvent) // nobody reads out: the second send blocks
 	time.Sleep(20 * time.Millisecond)
 	cancel()
-	for range out { // drains what fits, then the close proves the goroutine left
-	}
+	collect(t, out) // drains what fits; the close proves the goroutine left
 }
 
 func TestUnsupported(t *testing.T) {
@@ -99,6 +95,28 @@ func TestUnsupported(t *testing.T) {
 	other := errors.New("bus unreachable")
 	if got := unsupported(other, src); got != other || errors.Is(got, ErrUnsupported) {
 		t.Errorf("an ordinary failure was rewritten: %v", got)
+	}
+}
+
+// collect reads ch until it closes, failing (rather than hanging) when it does
+// not within 5 s. Every per-OS test reads through it.
+func collect(t *testing.T, ch <-chan Event) []Event {
+	t.Helper()
+	var got []Event
+	deadline := time.After(5 * time.Second)
+	for {
+		select {
+		case ev, ok := <-ch:
+			if !ok {
+				return got
+			}
+			got = append(got, ev)
+			if len(got) > 100 {
+				t.Fatal("more than 100 events: not a source that closes")
+			}
+		case <-deadline:
+			t.Fatal("channel not closed")
+		}
 	}
 }
 
